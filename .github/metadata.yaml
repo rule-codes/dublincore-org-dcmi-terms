@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "DCMI Metadata Terms, the Dublin Core elements, for Swift."
+topics:
+  - standards
+  - dublin-core
+  - metadata
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
