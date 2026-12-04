@@ -1,5 +1,5 @@
-import Dublin_Core
-import Dublin_Core_Foundation_Integration
+import Dublin_Core_DCMI_Terms
+import Dublin_Core_DCMI_Terms_Foundation_Integration
 import Foundation
 import RFC_5322
 import Testing
@@ -25,6 +25,13 @@ extension `Codable Tests` {
             )
 
             #expect(decoded == metadata)
+        }
+
+        @Test
+        func `A language that is not a valid tag decodes as no language`() throws {
+            let json = Data(#"{"creator":[],"subject":[],"contributor":[],"language":"not a tag!"}"#.utf8)
+            let decoded = try JSONDecoder().decode(DublinCore.Metadata.self, from: json)
+            #expect(decoded.language == nil)
         }
     }
 }

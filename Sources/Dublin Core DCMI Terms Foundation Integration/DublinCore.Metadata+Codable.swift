@@ -1,4 +1,4 @@
-public import Dublin_Core
+public import Dublin_Core_DCMI_Terms
 internal import RFC_5322
 import RFC_5322_Foundation_Integration
 import RFC_5646
@@ -23,6 +23,12 @@ extension DublinCore.Metadata: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        let language: IETF.RFC.`5646`.Tag?
+        do {
+            language = try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .language)
+        } catch {
+            language = nil
+        }
         self.init(
             creator: try container.decodeIfPresent([String].self, forKey: .creator) ?? [],
             subject: try container.decodeIfPresent([String].self, forKey: .subject) ?? [],
@@ -33,7 +39,7 @@ extension DublinCore.Metadata: Encodable, Decodable {
             format: try container.decodeIfPresent(String.self, forKey: .format),
             identifier: try container.decodeIfPresent(String.self, forKey: .identifier),
             source: try container.decodeIfPresent(String.self, forKey: .source),
-            language: try? container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .language),
+            language: language,
             relation: try container.decodeIfPresent(String.self, forKey: .relation),
             coverage: try container.decodeIfPresent(String.self, forKey: .coverage),
             rights: try container.decodeIfPresent(String.self, forKey: .rights)
