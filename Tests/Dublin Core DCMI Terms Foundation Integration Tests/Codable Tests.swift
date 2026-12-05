@@ -1,7 +1,7 @@
 import Dublin_Core_DCMI_Terms
 import Dublin_Core_DCMI_Terms_Foundation_Integration
 import Foundation
-import RFC_5322
+import IETF_RFC_5322
 import Testing
 
 enum `Codable Tests` {}
@@ -15,7 +15,7 @@ extension `Codable Tests` {
                 creator: ["Alice", "Bob"],
                 subject: ["Swift"],
                 publisher: "Example Press",
-                date: try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1),
+                date: try IETF.RFC.`5322`.DateTime(year: 2025, month: 1, day: 1),
                 rights: "© 2025"
             )
 

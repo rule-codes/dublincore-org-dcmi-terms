@@ -26,24 +26,24 @@ let package = Package(
         .target(
             name: "Dublin Core DCMI Terms",
             dependencies: [
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .target(
             name: "Dublin Core DCMI Terms Foundation Integration",
             dependencies: [
                 .target(name: "Dublin Core DCMI Terms"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5322 Foundation Integration", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322 Foundation Integration", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .testTarget(
             name: "Dublin Core DCMI Terms Tests",
             dependencies: [
                 .target(name: "Dublin Core DCMI Terms"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
@@ -51,7 +51,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Dublin Core DCMI Terms"),
                 .target(name: "Dublin Core DCMI Terms Foundation Integration"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
     ],

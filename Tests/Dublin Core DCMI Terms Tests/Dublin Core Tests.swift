@@ -1,5 +1,5 @@
 import Dublin_Core_DCMI_Terms
-import RFC_5322
+import IETF_RFC_5322
 import Testing
 
 enum `Dublin Core Tests` {}
@@ -13,7 +13,7 @@ extension `Dublin Core Tests` {
                 creator: ["Alice", "Bob"],
                 subject: ["Swift", "Programming"],
                 publisher: "Example Press",
-                date: try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1),
+                date: try IETF.RFC.`5322`.DateTime(year: 2025, month: 1, day: 1),
                 rights: "© 2025"
             )
 

@@ -1,7 +1,7 @@
 public import Dublin_Core_DCMI_Terms
-internal import RFC_5322
-import RFC_5322_Foundation_Integration
-import RFC_5646
+internal import IETF_RFC_5322
+import IETF_RFC_5322_Foundation_Integration
+import IETF_RFC_5646
 
 extension DublinCore.Metadata: Encodable, Decodable {
 
@@ -34,7 +34,7 @@ extension DublinCore.Metadata: Encodable, Decodable {
             subject: try container.decodeIfPresent([String].self, forKey: .subject) ?? [],
             publisher: try container.decodeIfPresent(String.self, forKey: .publisher),
             contributor: try container.decodeIfPresent([String].self, forKey: .contributor) ?? [],
-            date: try container.decodeIfPresent(IETF.RFC.`5322`.Date.self, forKey: .date),
+            date: try container.decodeIfPresent(IETF.RFC.`5322`.DateTime.self, forKey: .date),
             type: try container.decodeIfPresent(String.self, forKey: .type),
             format: try container.decodeIfPresent(String.self, forKey: .format),
             identifier: try container.decodeIfPresent(String.self, forKey: .identifier),

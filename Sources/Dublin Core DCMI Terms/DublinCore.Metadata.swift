@@ -1,5 +1,5 @@
-public import RFC_5322
-public import RFC_5646
+public import IETF_RFC_5322
+public import IETF_RFC_5646
 
 extension DublinCore {
 
@@ -13,7 +13,7 @@ extension DublinCore {
 
         public let contributor: [String]
 
-        public let date: IETF.RFC.`5322`.Date?
+        public let date: IETF.RFC.`5322`.DateTime?
 
         public let type: String?
 
@@ -36,7 +36,7 @@ extension DublinCore {
             subject: [String] = [],
             publisher: String? = nil,
             contributor: [String] = [],
-            date: IETF.RFC.`5322`.Date? = nil,
+            date: IETF.RFC.`5322`.DateTime? = nil,
             type: String? = nil,
             format: String? = nil,
             identifier: String? = nil,
