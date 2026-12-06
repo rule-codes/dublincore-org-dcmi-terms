@@ -3,7 +3,7 @@ internal import IETF_RFC_5322
 import IETF_RFC_5322_Foundation_Integration
 import IETF_RFC_5646
 
-extension DublinCore.Metadata: Encodable, Decodable {
+extension DublinCore.DCMI.Terms: Encodable, Decodable {
 
     enum CodingKeys: String, CodingKey {
         case creator

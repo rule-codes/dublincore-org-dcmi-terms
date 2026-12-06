@@ -11,7 +11,7 @@ extension `Codable Tests` {
     struct `Dublin Core through Foundation Codable` {
         @Test
         func `Dublin Core metadata survives a JSON round trip`() throws {
-            let metadata = DublinCore.Metadata(
+            let metadata = DublinCore.DCMI.Terms(
                 creator: ["Alice", "Bob"],
                 subject: ["Swift"],
                 publisher: "Example Press",
@@ -20,7 +20,7 @@ extension `Codable Tests` {
             )
 
             let decoded = try JSONDecoder().decode(
-                DublinCore.Metadata.self,
+                DublinCore.DCMI.Terms.self,
                 from: try JSONEncoder().encode(metadata)
             )
 
@@ -30,7 +30,7 @@ extension `Codable Tests` {
         @Test
         func `A language that is not a valid tag decodes as no language`() throws {
             let json = Data(#"{"creator":[],"subject":[],"contributor":[],"language":"not a tag!"}"#.utf8)
-            let decoded = try JSONDecoder().decode(DublinCore.Metadata.self, from: json)
+            let decoded = try JSONDecoder().decode(DublinCore.DCMI.Terms.self, from: json)
             #expect(decoded.language == nil)
         }
     }

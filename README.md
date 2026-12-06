@@ -1,6 +1,6 @@
 # dublincore-org-dcmi-terms
 
-Use this package when you hold DCMI Metadata Terms, the Dublin Core elements, as Swift values: creators, subjects, a publisher, a date, rights and the rest. Start from `DublinCore.Metadata`. Dates are `IETF.RFC.`5322`.Date` values and a language is an `IETF.RFC.`5646`.Tag`. For Foundation's `Codable`, add `Dublin Core DCMI Terms Foundation Integration`.
+Use this package when you hold DCMI Metadata Terms, the Dublin Core elements, as Swift values: creators, subjects, a publisher, a date, rights and the rest. Start from `DublinCore.DCMI.Terms`. Dates are `IETF.RFC.`5322`.Date` values and a language is an `IETF.RFC.`5646`.Tag`. For Foundation's `Codable`, add `Dublin Core DCMI Terms Foundation Integration`.
 
 ## Laws
 

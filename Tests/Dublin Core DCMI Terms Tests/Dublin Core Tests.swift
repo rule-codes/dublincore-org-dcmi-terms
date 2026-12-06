@@ -9,7 +9,7 @@ extension `Dublin Core Tests` {
     struct `Dublin Core metadata` {
         @Test
         func `Dublin Core metadata records creators, subjects and a publisher`() throws {
-            let metadata = DublinCore.Metadata(
+            let metadata = DublinCore.DCMI.Terms(
                 creator: ["Alice", "Bob"],
                 subject: ["Swift", "Programming"],
                 publisher: "Example Press",

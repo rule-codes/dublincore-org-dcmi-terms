@@ -1,9 +1,9 @@
 public import IETF_RFC_5322
 public import IETF_RFC_5646
 
-extension DublinCore {
+extension DublinCore.DCMI {
 
-    public struct Metadata: Hashable, Sendable {
+    public struct Terms: Hashable, Sendable {
 
         public let creator: [String]
 
