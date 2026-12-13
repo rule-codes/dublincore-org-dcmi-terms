@@ -1,4 +1,4 @@
-public import Dublin_Core_DCMI_Terms
+public import Dublincore_DCMI_Terms
 internal import IETF_RFC_5322
 import IETF_RFC_5322_Foundation_Integration
 import IETF_RFC_5646

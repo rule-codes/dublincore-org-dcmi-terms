@@ -1,7 +1,7 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
-    import Dublin_Core_DCMI_Terms
-    import Dublin_Core_DCMI_Terms_Foundation_Integration
+    import Dublincore_DCMI_Terms
+    import Dublincore_DCMI_Terms_Foundation_Integration
     import Foundation
     import Testing
 

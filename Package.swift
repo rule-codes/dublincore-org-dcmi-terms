@@ -12,10 +12,10 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Dublin Core DCMI Terms", targets: ["Dublin Core DCMI Terms"]),
+        .library(name: "Dublincore DCMI Terms", targets: ["Dublincore DCMI Terms"]),
         .library(
-            name: "Dublin Core DCMI Terms Foundation Integration",
-            targets: ["Dublin Core DCMI Terms Foundation Integration"]
+            name: "Dublincore DCMI Terms Foundation Integration",
+            targets: ["Dublincore DCMI Terms Foundation Integration"]
         ),
     ],
     dependencies: [
@@ -24,33 +24,33 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Dublin Core DCMI Terms",
+            name: "Dublincore DCMI Terms",
             dependencies: [
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .target(
-            name: "Dublin Core DCMI Terms Foundation Integration",
+            name: "Dublincore DCMI Terms Foundation Integration",
             dependencies: [
-                .target(name: "Dublin Core DCMI Terms"),
+                .target(name: "Dublincore DCMI Terms"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 5322 Foundation Integration", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
         .testTarget(
-            name: "Dublin Core DCMI Terms Tests",
+            name: "Dublincore DCMI Terms Tests",
             dependencies: [
-                .target(name: "Dublin Core DCMI Terms"),
+                .target(name: "Dublincore DCMI Terms"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),
         .testTarget(
-            name: "Dublin Core DCMI Terms Foundation Integration Tests",
+            name: "Dublincore DCMI Terms Foundation Integration Tests",
             dependencies: [
-                .target(name: "Dublin Core DCMI Terms"),
-                .target(name: "Dublin Core DCMI Terms Foundation Integration"),
+                .target(name: "Dublincore DCMI Terms"),
+                .target(name: "Dublincore DCMI Terms Foundation Integration"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
             ]
         ),

@@ -1,4 +1,4 @@
-import Dublin_Core_DCMI_Terms
+import Dublincore_DCMI_Terms
 import IETF_RFC_5322
 import Testing
 
