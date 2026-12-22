@@ -33,5 +33,13 @@ extension `Codable Tests` {
             let decoded = try JSONDecoder().decode(DublinCore.DCMI.Terms.self, from: json)
             #expect(decoded.language == nil)
         }
+
+        @Test
+        func `Absent creators, subjects and contributors decode as empty`() throws {
+            let decoded = try JSONDecoder().decode(DublinCore.DCMI.Terms.self, from: Data("{}".utf8))
+            #expect(decoded.creator.isEmpty)
+            #expect(decoded.subject.isEmpty)
+            #expect(decoded.contributor.isEmpty)
+        }
     }
 }
