@@ -1,9 +1,34 @@
 # dublincore-org-dcmi-terms
 
-Use this package when you hold DCMI Metadata Terms, the Dublin Core elements, as Swift values: creators, subjects, a publisher, a date, rights and the rest. Start from `DublinCore.DCMI.Terms`. Dates are `IETF.RFC.`5322`.DateTime` values and a language is an `IETF.RFC.`5646`.Tag`. For Foundation's `Codable`, add `Dublincore DCMI Terms Foundation Integration`.
+Use this package when you hold DCMI Metadata Terms, the Dublin Core elements, as Swift values: creators, subjects, a publisher, a date, rights and the rest.
 
-## Laws
+Class: standard.
 
-- Every element is optional. The repeatable elements, such as `creator` and `subject`, are lists that are empty when absent.
-- With `Dublincore DCMI Terms Foundation Integration`, decoding a missing list gives an empty list.
-- With `Dublincore DCMI Terms Foundation Integration`, a language that is not a valid tag decodes as no language.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/dublincore-org-dcmi-terms", branch: "main")`
+- `.product(name: "Dublincore DCMI Terms", package: "dublincore-org-dcmi-terms")`
+- `.product(name: "Dublincore DCMI Terms Foundation Integration", package: "dublincore-org-dcmi-terms")`
+
+## Products
+
+- `Dublincore DCMI Terms` (library)
+- `Dublincore DCMI Terms Foundation Integration` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Dublincore_DCMI_Terms
+
+- `DublinCore` (enum)
+- `DublinCore.DCMI` (enum)
+- `DublinCore.DCMI.Terms` (struct)
