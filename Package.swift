@@ -21,6 +21,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -28,6 +29,7 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
