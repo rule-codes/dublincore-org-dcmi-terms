@@ -54,6 +54,7 @@ let package = Package(
                 .target(name: "Dublincore DCMI Terms"),
                 .target(name: "Dublincore DCMI Terms Foundation Integration"),
                 .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
             ]
         ),
     ],

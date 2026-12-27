@@ -23,6 +23,8 @@ extension DublinCore.DCMI.Terms: Encodable, Decodable {
 
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        let text = { (key: CodingKeys) in try container.decodeIfPresent(String.self, forKey: key) }
+        let list = { (key: CodingKeys) in try container.decodeIfPresent([String].self, forKey: key) ?? [] }
         let language: IETF.RFC.`5646`.Tag?
         do {
             language = try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .language)
@@ -30,36 +32,37 @@ extension DublinCore.DCMI.Terms: Encodable, Decodable {
             language = nil
         }
         self.init(
-            creator: try container.decodeIfPresent([String].self, forKey: .creator) ?? [],
-            subject: try container.decodeIfPresent([String].self, forKey: .subject) ?? [],
-            publisher: try container.decodeIfPresent(String.self, forKey: .publisher),
-            contributor: try container.decodeIfPresent([String].self, forKey: .contributor) ?? [],
+            creator: try list(.creator),
+            subject: try list(.subject),
+            publisher: try text(.publisher),
+            contributor: try list(.contributor),
             date: try container.decodeIfPresent(IETF.RFC.`5322`.DateTime.self, forKey: .date),
-            type: try container.decodeIfPresent(String.self, forKey: .type),
-            format: try container.decodeIfPresent(String.self, forKey: .format),
-            identifier: try container.decodeIfPresent(String.self, forKey: .identifier),
-            source: try container.decodeIfPresent(String.self, forKey: .source),
+            type: try text(.type),
+            format: try text(.format),
+            identifier: try text(.identifier),
+            source: try text(.source),
             language: language,
-            relation: try container.decodeIfPresent(String.self, forKey: .relation),
-            coverage: try container.decodeIfPresent(String.self, forKey: .coverage),
-            rights: try container.decodeIfPresent(String.self, forKey: .rights)
+            relation: try text(.relation),
+            coverage: try text(.coverage),
+            rights: try text(.rights)
         )
     }
 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        let text = { (value: String?, key: CodingKeys) in try container.encodeIfPresent(value, forKey: key) }
         try container.encode(creator, forKey: .creator)
         try container.encode(subject, forKey: .subject)
-        try container.encodeIfPresent(publisher, forKey: .publisher)
+        try text(publisher, .publisher)
         try container.encode(contributor, forKey: .contributor)
         try container.encodeIfPresent(date, forKey: .date)
-        try container.encodeIfPresent(type, forKey: .type)
-        try container.encodeIfPresent(format, forKey: .format)
-        try container.encodeIfPresent(identifier, forKey: .identifier)
-        try container.encodeIfPresent(source, forKey: .source)
+        try text(type, .type)
+        try text(format, .format)
+        try text(identifier, .identifier)
+        try text(source, .source)
         try container.encodeIfPresent(language, forKey: .language)
-        try container.encodeIfPresent(relation, forKey: .relation)
-        try container.encodeIfPresent(coverage, forKey: .coverage)
-        try container.encodeIfPresent(rights, forKey: .rights)
+        try text(relation, .relation)
+        try text(coverage, .coverage)
+        try text(rights, .rights)
     }
 }

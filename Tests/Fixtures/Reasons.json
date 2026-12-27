@@ -1,0 +1,51 @@
+[
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift init unseen",
+    "digest": "1c6346ac8d8313c5-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "decodeIfPresent(_:forKey:) takes every type and every key: it gives nil for a key that is missing or null, and throws for a value of another kind. The closure text hands it String.self and the key it is given. CodingKeys, declared in this file, has a case for each term.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift init unseen",
+    "digest": "8c9a85508e35e84f-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "decodeIfPresent(_:forKey:) takes every type and every key: it gives nil for a key that is missing or null, and throws for a value of another kind. The closure list hands it [String].self and the key it is given. CodingKeys, declared in this file, has a case for each term.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift init unseen",
+    "digest": "af869d316883cdc2-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "decodeIfPresent(_:forKey:) takes every type and every key: it gives nil for a key that is missing or null, and throws for a value of another kind. It is handed the type Tag of the property language and the key language; the catch around it turns a tag that is refused into nil.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift init unseen",
+    "digest": "7c6536f9ff0bdcb7-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "decodeIfPresent(_:forKey:) takes every type and every key: it gives nil for a key that is missing or null, and throws for a value of another kind. It is handed the type DateTime of the property date and the key date; init(from:) throws the error on.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift encode unseen",
+    "digest": "7c1bb8b3092d1a7d-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "encodeIfPresent(_:forKey:) takes every value and every key: it writes nothing for nil, and throws what the encoder or the value throws. The closure text hands it a String? and the key it is given. CodingKeys, declared in this file, has a case for each term.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift encode unseen",
+    "digest": "daea0021669e7507-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "encodeIfPresent(_:forKey:) takes every value and every key: it writes nothing for nil, and throws what the encoder or the value throws. It is handed the stored property date and the key date.",
+    "writer": 9755
+  },
+  {
+    "place": "Sources/Dublincore DCMI Terms Foundation Integration/DublinCore.DCMI.Terms+Codable.swift encode unseen",
+    "digest": "091da65969fa630a-b483a7e483e046c6",
+    "claim": "safe",
+    "reason": "encodeIfPresent(_:forKey:) takes every value and every key: it writes nothing for nil, and throws what the encoder or the value throws. It is handed the stored property language and the key language.",
+    "writer": 9755
+  }
+]
